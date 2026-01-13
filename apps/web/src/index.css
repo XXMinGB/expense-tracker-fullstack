@@ -1,0 +1,196 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --safe-area-top: env(safe-area-inset-top, 0px);
+  --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+  background-color: #f2f2f7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* iPhone frame wrapper */
+.iphone-frame {
+  max-width: 390px; /* iPhone 14 width */
+  min-height: 100vh;
+  margin: 0 auto;
+  background: #f2f2f7;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* iOS style scrollbar */
+::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+/* Safe area padding */
+.safe-top {
+  padding-top: max(var(--safe-area-top), 44px);
+}
+
+.safe-bottom {
+  padding-bottom: max(var(--safe-area-bottom), 34px);
+}
+
+/* iOS button press effect */
+.ios-press:active {
+  transform: scale(0.97);
+  opacity: 0.8;
+}
+
+/* iOS card style */
+.ios-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* iOS list style */
+.ios-list {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.ios-list-item {
+  padding: 12px 16px;
+  border-bottom: 0.5px solid rgba(0, 0, 0, 0.1);
+}
+
+.ios-list-item:last-child {
+  border-bottom: none;
+}
+
+/* iOS input style */
+.ios-input {
+  width: 100%;
+  padding: 12px 16px;
+  background: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 17px;
+  outline: none;
+}
+
+.ios-input:focus {
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+
+/* iOS button */
+.ios-btn {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  font-size: 17px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.ios-btn-primary {
+  background: #007aff;
+  color: white;
+}
+
+.ios-btn-primary:active {
+  background: #0056b3;
+}
+
+/* Animations */
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.3s ease-out forwards;
+}
+
+.animate-slide-down {
+  animation: slideDown 0.25s ease-in forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.2s ease-out forwards;
+}
+
+.animate-fade-out {
+  animation: fadeOut 0.2s ease-in forwards;
+}
+
+
+/* Staggered animation for list items */
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+/* Number animation */
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-count {
+  animation: countUp 0.4s ease-out;
+}
+
+/* Chart bar animation */
+@keyframes growUp {
+  from { height: 0; }
+}
+
+.animate-grow {
+  animation: growUp 0.5s ease-out;
+}
+
+
+/* Pie chart animation */
+@keyframes pieSlice {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
