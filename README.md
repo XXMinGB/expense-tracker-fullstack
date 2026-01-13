@@ -1,6 +1,6 @@
 # 简易记账本 - 全栈版
 
-一个使用 React + Express + Prisma + SQLite 构建的全栈记账应用。
+一个vibecoding实现的记账应用 使用 React + Express + Prisma + SQLite 构建。
 
 ## 技术栈
 
